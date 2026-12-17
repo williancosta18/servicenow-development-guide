@@ -1,4 +1,4 @@
-# Instruções do Copilot para este repositório
+# Instruções para este repositório
 
 - Este repositório é um **framework de skills** para desenvolvimento e code review ServiceNow. Para criar/implementar, use `servicenow-development-guide`; para revisão de código, use `servicenow-code-review`.
 - Antes de desenvolver ou revisar, resolva o **projeto ativo** em `projects/active-project.md`; se não existir, proponha o onboarding (`.skill-bmad/workflows/onboard-project.md`).
