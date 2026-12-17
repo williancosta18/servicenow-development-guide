@@ -4,6 +4,12 @@
 
 Use esta referência para Import Sets, transformações, ingestion de arquivos/streams, anexos e inbound email. A documentação oficial `brazil` prevalece. Não repetir checks genéricos: aplicar primeiro **P**, **E** e **S** de `performance-and-queries.md`, `error-handling-and-contracts.md` e `security.md`, e usar os IDs desta página apenas para riscos específicos de ingestão.
 
+Quando a origem do fluxo for um Record Producer que cria `sys_data_source` e
+recebe o arquivo por anexo, aplique também
+[record-producer-file-import.md](./record-producer-file-import.md). A referência
+específica define a responsabilidade transacional do produtor, a ordem entre
+carga e transformação e o tratamento de APIs internas não documentadas.
+
 > Evidência limitada à documentação raw `ServiceNow/ServiceNowDocs`, branch `brazil`, consultada em 2026-12-16. Itens identificados como **Boa prática geral** não são afirmações explícitas da documentação oficial.
 
 ## Cobertura

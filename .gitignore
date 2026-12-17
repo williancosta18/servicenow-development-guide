@@ -20,3 +20,4 @@ desktop.ini
 *.tmp
 .vscode/
 .idea/
+jsconfig.json

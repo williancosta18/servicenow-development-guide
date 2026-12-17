@@ -23,6 +23,11 @@ Use este checklist quando o script estiver embutido em um produto/plataforma (Ca
 
 ## Catalog Item e Record Producer
 
+> Para Record Producer que cria `sys_data_source`, recebe arquivo por anexo e
+> inicia Import Set, aplique também
+> [record-producer-file-import.md](./record-producer-file-import.md). Essa
+> referência cobre a separação entre submissão, carga e transformação.
+
 | ID | Sev. | Regra específica / resultado esperado |
 |---|---|---|
 | PA-CP-01 | Alta | Validar tipo, limite e opção de toda variável no servidor; valor de cliente, `producer.*` e variável multi-row não são confiáveis. |

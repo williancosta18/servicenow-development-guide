@@ -16,6 +16,7 @@ description: Revisão completa de qualquer código server-side ServiceNow - Busi
 | Business Rule, Script Include, Script Action/event, Scheduled Job, Workflow/Flow script, UI Action server, Background Script, Processor | [automation-and-events.md](./references/automation-and-events.md) |
 | Catalog, Record Producer, UI Page processing, Mail/Notification/Inbound Email, ACL, CMDB/Decision Table, helper de produto | [product-artifacts.md](./references/product-artifacts.md) |
 | Import Set, Transform Map/RTE, data source, parser CSV/Excel/XML/JSON, stream, attachment/binário, remote table, bulk | [data-import-and-files.md](./references/data-import-and-files.md) |
+| Record Producer que cria `sys_data_source` e inicia importação de arquivo | [record-producer-file-import.md](./references/record-producer-file-import.md) |
 | REST/SOAP, Scripted REST, Table/Batch/Import API, MID/ECC, JDBC, OAuth/JWT/credential, webhook, inbound | [integrations-and-web-services.md](./references/integrations-and-web-services.md) |
 | Retry, timeout, logs/correlation, observabilidade, health, concurrency/lease, idempotência, runbook, replay | [operations-and-observability.md](./references/operations-and-observability.md) |
 | Scope/cross-scope, ACL runtime, protected record, cache/property, domain, KMF/crypto, sandbox, JS mode, Fix/Background Script, update set/rollback, ATF/Instance Scan | [runtime-security-and-delivery.md](./references/runtime-security-and-delivery.md) |

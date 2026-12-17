@@ -10,6 +10,7 @@ Esta skill guia a construção; os checklists existentes definem o padrão técn
 | Business Rule, Script Include, evento, job, Flow script, UI Action server, Background Script | `servicenow-review-server-side` | Automação, contratos, transação e operação |
 | Catalog/Record Producer, ACL, CMDB, e-mail/inbound | `servicenow-review-server-side/references/product-artifacts.md` | Produto ou artefato específico da plataforma |
 | Import Set, Transform/RTE, parser, stream, attachment, bulk | `servicenow-review-server-side/references/data-import-and-files.md` | Entrada/movimentação de dados e volume |
+| Record Producer com `sys_data_source`, anexo e Import Set | `servicenow-review-server-side/references/record-producer-file-import.md` | Separar submissão, carga e transformação; validar APIs internas e operação |
 | REST/SOAP, Scripted REST, MID/ECC, JDBC, credencial/webhook | `servicenow-review-server-side/references/integrations-and-web-services.md` | Integração externa |
 | Logs, retry, lease, observabilidade, idempotência e replay | `servicenow-review-server-side/references/operations-and-observability.md` | Integração ou processamento operacional |
 | Scope, ACL runtime, cache, crypto, deploy e rollback | `servicenow-review-server-side/references/runtime-security-and-delivery.md` | Quando houver risco de runtime ou entrega |
