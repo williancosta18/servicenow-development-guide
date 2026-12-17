@@ -1,0 +1,22 @@
+# Ignora contextos reais de projeto (confidencial). Versiona só o molde.
+projects/*
+!projects/README.md
+!projects/active-project.example.md
+!projects/_template/
+!projects/_template/**
+
+# Ponteiro local do projeto ativo
+projects/active-project.md
+
+# Relatórios de review gerados localmente
+reviews/
+*.review.md
+
+# Sistema/IDE/OneDrive
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+.vscode/
+.idea/
