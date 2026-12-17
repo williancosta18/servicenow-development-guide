@@ -2,6 +2,30 @@
 
 Framework reutilizável de **Skills do GitHub Copilot** para desenvolvimento guiado e revisão de código ServiceNow, com orquestradores por trabalho, especialistas por frente e um **mini-BMAD** (`.skill-bmad/`) para criar/evoluir suítes de skills. Pensado para ser compartilhado entre consultores: o framework é genérico; o **contexto de cada projeto/cliente é isolado** em `projects/`.
 
+Repositório: [williancosta18/servicenow-development-guide](https://github.com/williancosta18/servicenow-development-guide/)
+
+## Instalação e descoberta
+
+As skills deste repositório ficam em [`.github/skills/`](.github/skills/) e são descobertas pelo GitHub Copilot quando o repositório é aberto em um cliente compatível com Agent Skills. As instruções gerais do framework ficam em [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
+
+```powershell
+git clone https://github.com/williancosta18/servicenow-development-guide.git
+Set-Location .\servicenow-development-guide
+code .
+```
+
+Para usar o framework dentro de outro repositório ServiceNow, copie preservando os caminhos:
+
+- `.github/skills/`;
+- `.github/copilot-instructions.md`;
+- `.skill-bmad/`;
+- `projects/_template/`, `projects/README.md` e `projects/active-project.example.md`;
+- `scripts/validate-skills.ps1`.
+
+As skills funcionam sem os dados de um cliente específico; o onboarding cria apenas o contexto local do projeto ativo, ignorado pelo Git.
+
+> Abra o repositório no VS Code com GitHub Copilot e suporte a Agent Skills habilitado. Apenas ter a pasta `skills/` na raiz não ativa a descoberta automática do Copilot.
+
 ## Estrutura
 
 ```
@@ -23,8 +47,22 @@ Framework reutilizável de **Skills do GitHub Copilot** para desenvolvimento gui
 │   └── README.md
 ├── scripts/validate-skills.ps1        ← validação antes de PR
 ├── CONTRIBUTING.md
+├── README.md
 └── .gitignore
 ```
+
+## Catálogo de skills
+
+| Skill | Função |
+|---|---|
+| [`servicenow-development-guide`](.github/skills/servicenow-development-guide/SKILL.md) | Orquestra requisitos, reuso, desenho, implementação, validação e handoff. |
+| [`servicenow-code-review`](.github/skills/servicenow-code-review/SKILL.md) | Identifica o artefato, roteia especialistas e consolida o relatório de review. |
+| [`servicenow-review-service-portal`](.github/skills/servicenow-review-service-portal/SKILL.md) | Revisa widgets, providers, dependencies e integrações AngularJS 1.x. |
+| [`servicenow-review-ui-pages`](.github/skills/servicenow-review-ui-pages/SKILL.md) | Revisa UI Pages, Jelly, client/processing scripts e controles de acesso. |
+| [`servicenow-review-server-side`](.github/skills/servicenow-review-server-side/SKILL.md) | Revisa Business Rules, Script Includes, integrações, jobs, ACLs e demais componentes server-side. |
+| [`servicenow-api-reference`](.github/skills/servicenow-api-reference/SKILL.md) | Confirma APIs, escopo, assinatura e alternativa recomendada. |
+| [`servicenow-review-project-standards`](.github/skills/servicenow-review-project-standards/SKILL.md) | Carrega convenções, reuso e decisões do projeto ativo. |
+| [`servicenow-service-portal-training`](.github/skills/servicenow-service-portal-training/SKILL.md) | Consulta o treinamento de Service Portal e seus complementos oficiais. |
 
 ## Capacidades das skills
 
@@ -74,7 +112,7 @@ O Copilot descobre as skills pela `description` de cada `SKILL.md`; por isso bas
 | **Handoff** | Registra decisões, artefatos, código/configuração, testes executados ou recomendados, premissas, dependências e rollback. |
 | **Progressive disclosure** | Evita carregar todo o corpus; abre só os checklists, tema de treinamento e APIs necessários para a tarefa. |
 
-O corpus medido antes da versão 0.6.0 tinha 68 arquivos Markdown, 739.117 caracteres e aproximadamente 184.780 tokens por `chars / 4`. Leitura local bruta levou 129 ms, mas isso **não é latência de análise da IA**: modelos são limitados sobretudo por contexto, seleção dos documentos, tamanho do código e inferência.
+As skills usam progressive disclosure para evitar carregar todo o corpus em cada solicitação. O modelo abre apenas os `references/` e checklists necessários para a tarefa.
 
 ### 2. `servicenow-code-review` — orquestrador
 
@@ -203,7 +241,7 @@ Baseada em `r_UIPages.md` (release Brazil) e nas boas práticas de client script
 
 ## Início rápido (consultor novo)
 
-1. Clone/abra este repositório no VS Code com GitHub Copilot (Agent Skills habilitadas).
+1. Clone este repositório conforme a seção **Instalação e descoberta** e abra-o no VS Code com GitHub Copilot.
 2. **Onboarding do seu projeto**: *"Siga `.skill-bmad/workflows/onboard-project.md` para o projeto <nome>"*. Isso cria `projects/<slug>/` (privado, ignorado pelo Git) e `projects/active-project.md`.
 3. **Desenvolver**: descreva o requisito e peça *"crie/implemente"* — `servicenow-development-guide` pesquisa reuso, roteia a implementação e produz o handoff.
 4. **Revisar código**: cole o código e peça *"faça code review"* — a skill `servicenow-code-review` roteia para o especialista certo e usa o contexto do projeto ativo.
@@ -213,11 +251,14 @@ Baseada em `r_UIPages.md` (release Brazil) e nas boas práticas de client script
 ## Princípios
 - **Instance Scan** é o validador primário no back-end; a doc oficial da release alvo vence qualquer regra aqui.
 - Treinamento interno de Service Portal (AngularJS 1.5) é apoio de design e pode estar defasado.
-- **Confidencialidade:** nada de cliente entra no repositório do framework. Veja `projects/README.md`.
+- **Confidencialidade:** nada de cliente entra no repositório do framework. Veja [`projects/README.md`](projects/README.md).
 
 ## Fontes
-Ver `.skill-bmad/sources/registry.md` (ServiceNowDocs oficial, branch por release).
+Ver [`.skill-bmad/sources/registry.md`](.skill-bmad/sources/registry.md) (ServiceNowDocs oficial, branch por release).
 
 ## Manutenção e contribuição
-Veja `CONTRIBUTING.md` e `.skill-bmad/CHANGELOG.md`. Versão do framework: `.skill-bmad/config.md`.
-"# servicenow-development-guide" 
+Veja [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.skill-bmad/CHANGELOG.md`](.skill-bmad/CHANGELOG.md) e [`.skill-bmad/config.md`](.skill-bmad/config.md). Antes de publicar uma alteração, execute:
+
+```powershell
+pwsh .\scripts\validate-skills.ps1
+```
